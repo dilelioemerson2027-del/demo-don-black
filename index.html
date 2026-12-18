@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Don Black demonstração</title>
+<meta name="claude:search" content="Demonstração de site de reserva para uma barbearia. O cliente escolhe serviço, barbeiro, dia e horário; o dono vê a agenda e altera preços, serviços e equipe em um painel. Visual preto e branco com listras vermelhas e azuis. Agendamento online, sistema para barbearia.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Zilla+Slab:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--c:#ffffff;--c2:#eeeeec;--g:#000000;--g2:#2a2a2a;--ink:#141414;--mut:#5a5a5a;--lin:#cfcfcb;--w:#ffffff;--er:#c01526;--az:#1b4fa0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--c);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Zilla Slab",Rockwell,Georgia,serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:16px;margin:0}p{margin:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #3b7de0;outline-offset:2px}[hidden]{display:none!important}
+.bt{min-height:46px;border:0;border-radius:6px;padding:10px 18px;background:var(--g);color:var(--c);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.bt.l{background:transparent;color:var(--g);border:1px solid var(--g)}
+input,select{min-height:46px;width:100%;border:1px solid var(--lin);border-radius:6px;background:var(--w);padding:8px 12px;color:var(--ink)}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.nota{color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.topo{background:var(--g);color:var(--c);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;font-size:14px}
+.abas{display:flex;gap:4px;background:var(--g2);padding:4px;border-radius:8px}
+.abas a{color:var(--c);text-decoration:none;padding:9px 14px;border-radius:5px;font-weight:600;min-height:40px}
+.abas a[aria-current=page]{background:var(--c);color:var(--g)}
+</style>
+<div class="topo"><p>Demonstração feita para a Don Black Barber Shop. Ainda não é o site oficial.</p>
+<nav class="abas" aria-label="Partes do sistema"><a href="#site" id="a-site">Site do cliente</a><a href="#painel" id="a-painel">Painel do dono</a></nav></div>
+
+<main id="v-site">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) 20px minmax(0,7fr)}
+.esq{background:#000;color:#fff;padding:clamp(24px,4vw,56px) clamp(20px,4vw,56px) clamp(24px,4vw,56px) max(5vw,16px);display:flex;flex-direction:column;gap:18px;justify-content:flex-start}
+.esq img{width:150px;height:150px;margin-left:-14px}.esq p{max-width:36ch}
+.poste{background:repeating-linear-gradient(-45deg,#c01526 0 14px,#fff 14px 28px,#1b4fa0 28px 42px,#fff 42px 56px)}
+.res{background:var(--c2);color:var(--ink);padding:clamp(24px,4vw,48px) max(5vw,16px) clamp(24px,4vw,48px) clamp(16px,4vw,48px)}
+.res form{display:grid;gap:20px;max-width:640px}
+fieldset{border:0;padding:0;margin:0}legend{padding:0 0 8px;font-weight:600}
+.op{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}.op.h{grid-template-columns:repeat(auto-fill,minmax(74px,1fr))}
+.dias{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 8px;margin:-3px}.dias button{flex:0 0 66px;text-align:center}
+.res .o{min-height:46px;background:#fff;color:var(--ink);border:1px solid #b9b9b5;border-radius:6px;padding:8px 10px;text-align:left;line-height:1.3}
+.op.h .o{text-align:center}.o small{display:block;font-size:13px;color:var(--mut)}.o b{font-weight:600;display:block}
+.res .o[aria-pressed=true]{background:#000;color:#fff;border-color:#000}.o[aria-pressed=true] small{color:#d0d0d0}
+.o:disabled{opacity:.5;cursor:not-allowed}
+.dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dois label{display:grid;gap:6px;font-weight:600}
+.res .bt{background:var(--er);color:#fff}.res .bt.l{background:transparent;color:var(--ink);border-color:var(--ink)}
+.msg{min-height:24px}.ok{display:grid;gap:16px;max-width:520px}.ok dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}.ok dt{color:var(--mut)}.ok dd{margin:0;font-weight:600}.ac{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.poste{height:16px}.esq{padding:20px 16px 24px}.esq img{width:120px;height:120px}.res{padding:28px 16px}}
+</style>
+<section class="hero"><div class="esq"><img alt="Logo da Don Black Barber Shop" src="data:image/jpeg;base64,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">
+<h1>Seu corte com hora marcada</h1><p>Escolha o serviço, o barbeiro e a hora. Leva menos de um minuto, pelo celular.</p>
+<p><strong>Av. Dom Pedro II, 2879, Vila Nova</strong><br>Lages, SC</p></div>
+<div class="poste" aria-hidden="true"></div>
+<div class="res"><form id="f" novalidate>
+<fieldset><legend>Serviço</legend><div class="op" id="o-serv"></div></fieldset>
+<fieldset><legend>Barbeiro</legend><div class="op" id="o-barb"></div></fieldset>
+<fieldset><legend>Dia</legend><div class="dias" id="o-dia"></div></fieldset>
+<fieldset><legend>Horário</legend><div class="op h" id="o-hora"></div></fieldset>
+<div class="dois"><label for="nome">Seu nome<input id="nome" autocomplete="name" maxlength="60"></label><label for="fone">Seu WhatsApp<input id="fone" type="tel" autocomplete="tel" maxlength="20"></label></div>
+<div><button class="bt" id="marcar">Marcar horário</button><p class="msg" id="msg" role="status"></p></div></form>
+<div class="ok" id="ok" hidden tabindex="-1"></div></div></section>
+
+<style>
+.lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin:24px 0 12px;padding:0;list-style:none}
+.lista li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--lin)}.lista b{display:block}.lista span{white-space:nowrap;font-weight:600}
+.onde{background:var(--c2)}.onde .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.onde table{width:100%;border-collapse:collapse}.onde td{padding:9px 0;border-bottom:1px solid var(--lin)}.onde td+td{text-align:right;font-weight:600}
+footer{background:var(--g);color:var(--c);padding:24px max(5vw,16px);font-size:14px}
+@media(max-width:640px){.lista,.onde .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in"><h2>Serviços e valores</h2><ul class="lista" id="tab"></ul><p class="nota">Serviços e tempos de exemplo. Os valores entram quando a barbearia informar.</p></div></section>
+<section class="band onde"><div class="in"><div><h2>Onde fica</h2><p style="margin:14px 0 18px">Av. Dom Pedro II, 2879, bairro Vila Nova<br>Lages, SC, 88503-205</p><div class="ac"><a class="bt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Don+Black+Barber+Shop+Lages">Ver no mapa</a><a class="bt l" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?phone=5549999467478">WhatsApp (49) 99946-7478</a></div></div>
+<div><h2>Horários</h2><table style="margin-top:8px"><tr><td>Segunda a sexta</td><td>9:00 às 19:00</td></tr><tr><td>Sábado</td><td>9:00 às 16:00</td></tr><tr><td>Domingo</td><td>Fechado</td></tr></table><p class="nota" style="margin-top:10px">Endereço e horários do perfil no Google, a confirmar.</p></div></div></section>
+<footer><div class="in">Don Black Barber Shop, Lages. Página de demonstração.</div></footer>
+</main>
+
+<main id="v-painel" hidden>
+<style>
+.cab{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between}.cab label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--g);color:var(--c);border-radius:8px;margin:24px 0}.nums div{padding:18px clamp(12px,2vw,24px)}.nums b{display:block;font:700 clamp(22px,3.6vw,38px)/1.1 "Zilla Slab",Rockwell,serif}.nums span{font-size:14px;color:#c9c9c9}
+.gr{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:40px}
+.ag{list-style:none;margin:12px 0;padding:0}.ag li{display:grid;grid-template-columns:56px minmax(0,1fr) 150px 44px;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--lin)}.ag time{font:700 20px "Zilla Slab",Rockwell,serif}.ag small{display:block;color:var(--mut);font-size:14px}
+.x{width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--mut);border-radius:6px}.x:hover{background:var(--c2);color:var(--er)}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) 72px 92px 44px;gap:8px;margin-top:8px;align-items:center}.ed.b{grid-template-columns:minmax(0,1fr) 44px}.ed input{padding:8px}.ed.t{font-size:14px;color:var(--mut);margin-top:12px}
+.bl{margin-bottom:32px}.bl .bt{margin-top:12px}
+@media(max-width:900px){.gr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.ed{grid-template-columns:minmax(0,1fr) 46px 70px 36px;gap:6px}.ed.b{grid-template-columns:minmax(0,1fr) 36px}.ed .x{width:36px}.ag li{grid-template-columns:52px minmax(0,1fr) 44px}.ag select{grid-column:2/4;grid-row:2}.nums span{font-size:13px}}
+</style>
+<section class="band"><div class="in"><div class="cab"><div><h1>Agenda da barbearia</h1><p class="nota" style="margin-top:8px">Clientes de exemplo. Um horário marcado no site aparece aqui na hora.</p></div>
+<div class="ac" style="align-items:end"><label for="p-dia">Dia<select id="p-dia"></select></label><button class="bt l" id="fechar"></button></div></div>
+<div class="nums" id="nums"></div>
+<div class="gr"><div><h2>Horários do dia</h2><ul class="ag" id="ag"></ul><p id="pmsg" role="status" class="nota"></p></div>
+<div><div class="bl"><h2>Serviços e preços</h2><div class="ed t" aria-hidden="true"><span>Serviço</span><span>Min</span><span>Valor R$</span><span></span></div><div id="e-serv"></div><button class="bt l" id="mais-s">Adicionar serviço</button></div>
+<div class="bl"><h2>Barbeiros</h2><div id="e-barb"></div><button class="bt l" id="mais-b">Adicionar barbeiro</button></div>
+<button class="bt l" id="zerar">Voltar a demonstração ao início</button></div></div></div></section>
+</main>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dt=s=>{const[a,b,c]=s.split('-');return new Date(a,b-1,c)},hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+const R=v=>v==null?'A definir':v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const EXP={1:[540,1140],2:[540,1140],3:[540,1140],4:[540,1140],5:[540,1140],6:[540,960]};
+const SEM=['dom','seg','ter','qua','qui','sex','sáb'],dias=()=>Array.from({length:14},(_,i)=>{const n=new Date();return iso(new Date(n.getFullYear(),n.getMonth(),n.getDate()+i))});
+const longo=s=>dt(s).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+const nova=()=>{const serv=[['Corte masculino',30],['Corte e barba',60],['Barba',30],['Corte infantil',30],['Sobrancelha',30],['Acabamento',30]].map(([n,min],i)=>({id:'s'+i,n,min,p:null}));
+ const barb=[{id:'b0',n:'Barbeiro 1'},{id:'b1',n:'Barbeiro 2'}],fech=[];for(const d of dias())if(/-12-25$|-01-01$/.test(d))fech.push(d);
+ const ag=[],N=['Lucas','Rafael','Diego','André','Mateus','Bruno','Felipe'];let k=0;
+ dias().filter(d=>EXP[dt(d).getDay()]).slice(0,7).forEach((d,i)=>{[[840,0,0],[900,1,1],[960,2,0],[1020,3,1],[1050,0,0]].forEach(([h,s,b],j)=>{if((i+j)%4!==3&&h+serv[s].min<=EXP[dt(d).getDay()][1])ag.push({id:'x'+k,d,h,s:'s'+s,sn:serv[s].n,min:serv[s].min,b:'b'+b,bn:barb[b].n,nome:N[k++%7],st:'Confirmado'})})});
+ return{serv,barb,fech,ag}};
+let D,sel,pd,feito=null;
+const CH='donblack-demo-1';
+const grava=()=>{try{localStorage.setItem(CH,JSON.stringify(D))}catch{}};
+const aberto=d=>EXP[dt(d).getDay()]&&!D.fech.includes(d);
+const livres=(d,b,min)=>{if(!aberto(d))return[];const[a,z]=EXP[dt(d).getDay()],n=new Date(),ag=d===iso(n)?n.getHours()*60+n.getMinutes():-1,o=[];
+ for(let t=a;t+min<=z;t+=30)if(t>ag&&!D.ag.some(x=>x.d===d&&x.b===b&&t<x.h+x.min&&x.h<t+min))o.push(t);return o};
+const btn=(k,v,on,h,off)=>`<button type="button" class="o" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}" ${off?'disabled':''}>${h}</button>`;
+function site(){
+ if(!D.serv.some(s=>s.id===sel.s))sel.s=D.serv[0].id;if(!D.barb.some(b=>b.id===sel.b))sel.b=D.barb[0].id;
+ const s=D.serv.find(x=>x.id===sel.s),L=dias();if(!L.includes(sel.d)||!livres(sel.d,sel.b,s.min).length)sel.d=L.find(d=>livres(d,sel.b,s.min).length)||L[0];
+ const H=livres(sel.d,sel.b,s.min);if(!H.includes(sel.h))sel.h=null;
+ $('o-serv').innerHTML=D.serv.map(x=>btn('s',x.id,x.id===sel.s,`<b>${esc(x.n)}</b><small>${x.min} min${x.p==null?'':', '+R(x.p)}</small>`)).join('');
+ $('o-barb').innerHTML=D.barb.map(x=>btn('b',x.id,x.id===sel.b,`<b>${esc(x.n)}</b>`)).join('');
+ const sc=$('o-dia').scrollLeft;$('o-dia').innerHTML=L.map((d,i)=>{const l=livres(d,sel.b,s.min).length;return btn('d',d,d===sel.d,`<small>${i?SEM[dt(d).getDay()]:'hoje'}</small><b>${dt(d).getDate()}/${dt(d).getMonth()+1}</b><small>${!aberto(d)?'fechado':l?'':'cheio'}</small>`,!l)}).join('');$('o-dia').scrollLeft=sc;
+ $('o-hora').innerHTML=H.map(h=>btn('h',h,h===sel.h,hm(h))).join('')||'<p>Sem horário livre neste dia.</p>';
+ $('tab').innerHTML=D.serv.map(x=>`<li><div><b>${esc(x.n)}</b><small class="nota">${x.min} min</small></div><span>${R(x.p)}</span></li>`).join('');
+ $('f').hidden=!!feito;$('ok').hidden=!feito;
+ if(feito){const t=`Teste do site de demonstração: olá! Marquei ${feito.sn} com ${feito.bn}, ${longo(feito.d)}, às ${hm(feito.h)}. Meu nome é ${feito.nome}.`;
+ $('ok').innerHTML=`<h2>Horário marcado</h2><dl><dt>Serviço</dt><dd>${esc(feito.sn)}</dd><dt>Barbeiro</dt><dd>${esc(feito.bn)}</dd><dt>Quando</dt><dd>${longo(feito.d)}, às ${hm(feito.h)}</dd><dt>Nome</dt><dd>${esc(feito.nome)}</dd></dl><p>Nesta demonstração a reserva fica só neste aparelho. Veja como ela aparece no painel do dono.</p><div class="ac"><a class="bt" href="#painel">Ver no painel</a><a class="bt l" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?phone=5549999467478&text=${encodeURIComponent(t)}">Avisar no WhatsApp</a><button class="bt l" type="button" id="outro">Marcar outro</button></div>`;
+ $('outro').onclick=()=>{feito=null;sel.h=null;site()}}}
+function agenda(){
+ const L=dias();if(!L.includes(pd))pd=L.find(aberto)||L[0];
+ $('p-dia').innerHTML=L.map(d=>`<option value="${d}" ${d===pd?'selected':''}>${d===L[0]?'Hoje, ':''}${SEM[dt(d).getDay()]} ${dt(d).getDate()}/${dt(d).getMonth()+1}</option>`).join('');
+ const A=D.ag.filter(x=>x.d===pd).sort((a,b)=>a.h-b.h),semp=A.some(x=>D.serv.find(s=>s.id===x.s)?.p==null),tot=A.filter(x=>x.st!=='Faltou').reduce((t,x)=>t+(D.serv.find(s=>s.id===x.s)?.p||0),0);
+ $('fechar').hidden=!EXP[dt(pd).getDay()];$('fechar').textContent=D.fech.includes(pd)?'Abrir este dia':'Fechar este dia';
+ $('nums').innerHTML=`<div><b>${A.length}</b><span>horários marcados</span></div><div><b>${A.filter(x=>x.st==='Faltou').length}</b><span>faltas</span></div><div><b>${A.length&&semp?'Sem preço':R(tot)}</b><span>previsto no dia</span></div>`;
+ $('ag').innerHTML=A.map(x=>`<li><time>${hm(x.h)}</time><div><b>${esc(x.nome)}</b><small>${esc(x.sn)}, ${esc(D.barb.find(b=>b.id===x.b)?.n||x.bn)}</small></div><select id="st-${x.id}" data-st="${x.id}" aria-label="Situação de ${esc(x.nome)}">${['Confirmado','Compareceu','Faltou'].map(o=>`<option ${o===x.st?'selected':''}>${o}</option>`).join('')}</select><button class="x" data-can="${x.id}" aria-label="Cancelar horário de ${esc(x.nome)}">×</button></li>`).join('')||`<li style="display:block">${aberto(pd)?'Nenhum horário marcado.':'Barbearia fechada neste dia.'}</li>`}
+function edita(){
+ $('e-serv').innerHTML=D.serv.map(s=>`<div class="ed"><input id="n-${s.id}" data-e="n" data-i="${s.id}" value="${esc(s.n)}" aria-label="Nome do serviço" maxlength="40"><input id="m-${s.id}" data-e="min" data-i="${s.id}" value="${s.min}" inputmode="numeric" aria-label="Minutos de ${esc(s.n)}"><input id="p-${s.id}" data-e="p" data-i="${s.id}" value="${s.p==null?'':s.p.toFixed(2).replace('.',',')}" placeholder="0,00" inputmode="decimal" aria-label="Valor de ${esc(s.n)}"><button class="x" data-ds="${s.id}" aria-label="Remover ${esc(s.n)}">×</button></div>`).join('');
+ $('e-barb').innerHTML=D.barb.map(b=>`<div class="ed b"><input id="q-${b.id}" data-eb="${b.id}" value="${esc(b.n)}" aria-label="Nome do barbeiro" maxlength="30"><button class="x" data-db="${b.id}" aria-label="Remover ${esc(b.n)}">×</button></div>`).join('')}
+const tudo=()=>{site();agenda();edita()};
+const aviso=t=>{$('pmsg').textContent=t};
+$('f').onclick=e=>{const b=e.target.closest('.o');if(!b)return;const{k,v}=b.dataset;sel[k]=k==='h'?+v:v;$('msg').textContent='';site();$('f').querySelector(`[data-k="${k}"][data-v="${CSS.escape(v)}"]`)?.focus()};
+$('f').onsubmit=e=>{e.preventDefault();const nome=$('nome').value.trim(),m=t=>$('msg').textContent=t,s=D.serv.find(x=>x.id===sel.s),b=D.barb.find(x=>x.id===sel.b);
+ if(sel.h==null)return m('Escolha um horário.');if(!nome){m('Digite seu nome.');return $('nome').focus()}if($('fone').value.replace(/\D/g,'').length<10){m('Digite seu WhatsApp com DDD.');return $('fone').focus()}
+ if(!livres(sel.d,sel.b,s.min).includes(sel.h)){site();return m('Esse horário acabou de ser ocupado. Escolha outro.')}
+ feito={id:'r'+Date.now(),d:sel.d,h:sel.h,s:s.id,sn:s.n,min:s.min,b:b.id,bn:b.n,nome,st:'Confirmado'};D.ag.push(feito);pd=sel.d;$('nome').value=$('fone').value='';m('');grava();site();agenda();$('ok').focus()};
+$('p-dia').onchange=e=>{pd=e.target.value;aviso('');agenda()};
+$('fechar').onclick=()=>{D.fech=D.fech.includes(pd)?D.fech.filter(d=>d!==pd):[...D.fech,pd];aviso(D.fech.includes(pd)?'Dia fechado para novas reservas. Quem já marcou continua na lista.':'Dia aberto.');grava();site();agenda()};
+$('v-painel').addEventListener('change',e=>{const{st,e:c,i,eb}=e.target.dataset,v=e.target.value.trim();
+ if(st)D.ag.find(x=>x.id===st).st=v;
+ else if(c){const s=D.serv.find(x=>x.id===i);if(c==='n')s.n=v||s.n;if(c==='min'){const n=parseInt(v);if(n>=5&&n<=240)s.min=n;else aviso('Use de 5 a 240 minutos.')}
+  if(c==='p'){let t=v.replace(/[R$\s]/g,'');if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');if(!t)s.p=null;else if(/^\d{1,5}(\.\d{1,2})?$/.test(t))s.p=+t;else aviso('Digite o valor assim: 45,00.')}}
+ else if(eb){const b=D.barb.find(x=>x.id===eb);b.n=v||b.n}else return;
+ grava();site();agenda();if(c||eb)setTimeout(()=>{const a=document.activeElement?.id;edita();if(a)$(a)?.focus()})});
+$('v-painel').addEventListener('click',e=>{const{can,ds,db}=e.target.dataset;
+ if(can){D.ag=D.ag.filter(x=>x.id!==can);aviso('Horário cancelado. Ele já está livre no site.')}
+ else if(ds){if(D.serv.length<2)return aviso('Deixe pelo menos um serviço.');D.serv=D.serv.filter(x=>x.id!==ds)}
+ else if(db){if(D.barb.length<2)return aviso('Deixe pelo menos um barbeiro.');D.barb=D.barb.filter(x=>x.id!==db)}
+ else return;grava();tudo()});
+$('mais-s').onclick=()=>{const id='s'+Date.now();D.serv.push({id,n:'Novo serviço',min:30,p:null});grava();tudo();$('n-'+id).select()};
+$('mais-b').onclick=()=>{const id='b'+Date.now();D.barb.push({id,n:'Novo barbeiro'});grava();tudo();$('q-'+id).select()};
+$('zerar').onclick=()=>{D=nova();feito=null;sel={};grava();aviso('Demonstração reiniciada.');tudo()};
+const rota=()=>{const p=location.hash==='#painel';$('v-site').hidden=p;$('v-painel').hidden=!p;for(const[i,o]of[['a-site',!p],['a-painel',p]])o?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current');if(location.hash)scrollTo(0,0)};
+addEventListener('hashchange',rota);
+const inicia=h=>{D=h.D;if(!D)try{D=JSON.parse(localStorage.getItem(CH))}catch{}if(!D?.serv?.length||!D?.barb?.length)D=nova();sel=h.sel||{};pd=h.pd;feito=h.feito||null;$('nome').value=h.nome||'';$('fone').value=h.fone||'';tudo();rota()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({D,sel,pd,feito,nome:$('nome').value,fone:$('fone').value}));
+hot?.ready?hot.ready(inicia):inicia(hot?.data??{});
+}</script></body></html>
